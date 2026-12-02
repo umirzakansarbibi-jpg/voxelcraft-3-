@@ -165,7 +165,7 @@
     #overlay-menu {
       position: fixed;
       inset: 0;
-      background: rgba(15, 20, 28, 0.82);
+      background: rgba(15, 20, 28, 0.84);
       backdrop-filter: blur(4px);
       display: flex;
       flex-direction: column;
@@ -174,6 +174,7 @@
       z-index: 50;
       padding: 20px;
       text-align: center;
+      overflow-y: auto;
     }
     #overlay-menu h1 {
       font-size: 46px;
@@ -224,6 +225,105 @@
       text-align: left;
     }
     .controls-box b { color: #55ff55; }
+
+    /* Боковая колонка — меню всех проектов */
+    #games-sidebar {
+      position: fixed;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      width: 276px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: rgba(18, 24, 34, 0.94);
+      border: 3px solid #55ff55;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+      padding: 14px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+    #games-sidebar.collapsed {
+      width: auto;
+      max-height: none;
+      overflow: visible;
+      padding: 8px 12px;
+    }
+    #games-sidebar.collapsed .sidebar-body {
+      display: none;
+    }
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #2e3b4e;
+      padding-bottom: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #55ff55;
+    }
+    #games-sidebar.collapsed .sidebar-header {
+      border-bottom: none;
+      padding-bottom: 0;
+      gap: 8px;
+    }
+    .sidebar-toggle {
+      background: #2e3b4e;
+      border: 1px solid #55ff55;
+      color: #fff;
+      cursor: pointer;
+      padding: 2px 7px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .sidebar-toggle:hover {
+      background: #55ff55;
+      color: #000;
+    }
+    .sidebar-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .game-card-link {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: rgba(45, 58, 78, 0.78);
+      border: 2px solid #4a5568;
+      padding: 8px 10px;
+      text-decoration: none;
+      color: #fff;
+      transition: all 0.15s ease;
+    }
+    .game-card-link:hover {
+      background: #2b6cb0;
+      border-color: #90cdf4;
+      transform: translateX(-3px);
+    }
+    .game-card-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffa0;
+    }
+    .game-card-meta {
+      font-size: 11px;
+      color: #cbd5e0;
+    }
+    @media (max-width: 1020px) {
+      #games-sidebar {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 620px;
+        max-height: none;
+        margin-top: 14px;
+      }
+    }
+
     #inventory-modal {
       position: fixed;
       inset: 0;
@@ -232,6 +332,7 @@
       align-items: center;
       justify-content: center;
       z-index: 40;
+      cursor: default;
     }
     .inv-window {
       background: #c6c6c6;
@@ -307,7 +408,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      max-width: 300px;
+      max-width: 320px;
     }
     .recipe-btn {
       background: #8b8b8b;
@@ -329,6 +430,8 @@
     }
     #cursor-item {
       position: fixed;
+      width: 36px;
+      height: 36px;
       pointer-events: none;
       z-index: 100;
       display: none;
@@ -336,11 +439,12 @@
     }
     #cursor-item span {
       position: absolute;
-      bottom: 0;
-      right: 0;
+      bottom: -2px;
+      right: -2px;
       font-size: 12px;
       font-weight: bold;
-      text-shadow: 1px 1px 0 #000;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000, -1px -1px 0 #000;
     }
     #mobile-controls {
       display: none;
@@ -433,6 +537,60 @@
       <b>1–9 / Колёсико</b> — Выбор слота | <b>E</b> — Инвентарь и Крафт | <b>G</b> — Сменить режим<br>
       <b>T</b> — Перемотать время суток | <b>F3</b> — Скрыть/показать отладку | <b>ESC</b> — Пауза
     </div>
+
+    <!-- Боковая колонка-меню всех проектов -->
+    <aside id="games-sidebar">
+      <div class="sidebar-header">
+        <span>🎮 КАТАЛОГ ИГР</span>
+        <button class="sidebar-toggle" id="btn-toggle-sidebar" title="Свернуть/развернуть">—</button>
+      </div>
+      <div class="sidebar-body">
+        <a class="game-card-link" href="https://nurzhanalpysbai.github.io/night-shift-horror/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">👻 Night Shift Horror ↗</span>
+          <span class="game-card-meta">Автор: Нуржан</span>
+        </a>
+
+        <a class="game-card-link" href="https://chess-online.gt.tc/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">♟ Chess Online ↗</span>
+          <span class="game-card-meta">Автор: Касымхан</span>
+        </a>
+
+        <a class="game-card-link" href="https://overnightcamp.gamer.free" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">🏕 Overnight Camp ↗</span>
+          <span class="game-card-meta">Автор: Ернур</span>
+        </a>
+
+        <a class="game-card-link" href="https://umirzakansarbibi-jpg.github.io/voxelcraft-3-/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">⛏ VoxelCraft 3 ↗</span>
+          <span class="game-card-meta">Автор: Биби</span>
+        </a>
+
+        <a class="game-card-link" href="https://dashbatyrkhan.infinityfree.me" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">⚡ Dash ↗</span>
+          <span class="game-card-meta">Автор: Батырхан</span>
+        </a>
+
+        <a class="game-card-link" href="https://isaqaas.github.io/oyin/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">🕹 Oyin ↗</span>
+          <span class="game-card-meta">Автор: Ислам</span>
+        </a>
+
+        <a class="game-card-link" href="https://nygymetolla.github.io/nn/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">🎮 NN ↗</span>
+          <span class="game-card-meta">Автор: Нурдаулет</span>
+        </a>
+
+        <a class="game-card-link" href="https://techstores.infinityfree.me/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">🛒 TechStores ↗</span>
+          <span class="game-card-meta">Автор: Бердибек</span>
+        </a>
+
+        <a class="game-card-link" href="https://zhazihazel.github.io/formula1/" target="_blank" rel="noopener noreferrer">
+          <span class="game-card-title">🏎 Formula 1 ↗</span>
+          <span class="game-card-meta">Автор: Жазира</span>
+        </a>
+      </div>
+    </aside>
   </div>
 
   <div id="inventory-modal">
@@ -493,7 +651,7 @@ class PerlinNoise {
   reseed(seed) {
     const perm = new Uint8Array(256);
     for (let i = 0; i < 256; i++) perm[i] = i;
-    let s = seed >>> 0;
+    let s = (seed >>> 0) || 1337;
     for (let i = 255; i > 0; i--) {
       s = (Math.imul(1664525, s) + 1013904223) >>> 0;
       const j = s % (i + 1);
@@ -786,10 +944,11 @@ class SoundEngine {
   }
   init() {
     if (!this.ctx) {
-      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
     }
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume();
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
     }
   }
   playTone(freq, type = 'triangle', duration = 0.1, vol = 0.12, slideTo = null) {
@@ -937,17 +1096,21 @@ class VoxelWorld {
             const b = data[idx(x, y, z)];
             if (b === BLOCK.GRASS || b === BLOCK.SNOW) {
               const trunkH = 4 + Math.floor((hash * 1000) % 3);
-              for (let ty = 1; ty <= trunkH; ty++) {
+              for (let ty = 1; ty <= trunkH && y + ty < CHUNK_HEIGHT; ty++) {
                 data[idx(x, y + ty, z)] = BLOCK.WOOD;
               }
               for (let ly = trunkH - 1; ly <= trunkH + 1; ly++) {
+                const ty = y + ly;
+                if (ty < 0 || ty >= CHUNK_HEIGHT) continue;
                 const rad = ly === trunkH + 1 ? 1 : 2;
                 for (let lx = -rad; lx <= rad; lx++) {
                   for (let lz = -rad; lz <= rad; lz++) {
                     if (Math.abs(lx) === rad && Math.abs(lz) === rad && ly === trunkH + 1) continue;
-                    const tx = x + lx, ty = y + ly, tz = z + lz;
-                    if (data[idx(tx, ty, tz)] === BLOCK.AIR) {
-                      data[idx(tx, ty, tz)] = BLOCK.LEAVES;
+                    const tx = x + lx, tz = z + lz;
+                    if (tx >= 0 && tx < CHUNK_SIZE && tz >= 0 && tz < CHUNK_SIZE) {
+                      if (data[idx(tx, ty, tz)] === BLOCK.AIR) {
+                        data[idx(tx, ty, tz)] = BLOCK.LEAVES;
+                      }
                     }
                   }
                 }
@@ -1144,7 +1307,7 @@ class VoxelWorld {
       const key = this.chunkKey(c.cx, c.cz);
       needed.add(key);
       const chunk = this.getOrCreateChunk(c.cx, c.cz);
-      if (chunk.dirty && rebuiltThisFrame < 3) {
+      if (chunk.dirty && rebuiltThisFrame < 4) {
         this.buildChunkMesh(chunk);
         rebuiltThisFrame++;
       }
@@ -1177,13 +1340,35 @@ class VoxelWorld {
 }
 
 const RECIPES = [
-  { name: 'Дубовые доски (×4)', out: { id: BLOCK.PLANKS, count: 4 }, pattern: [BLOCK.WOOD] },
-  { name: 'Верстак', out: { id: BLOCK.CRAFTING_TABLE, count: 1 }, pattern: [BLOCK.PLANKS, BLOCK.PLANKS, 0, BLOCK.PLANKS, BLOCK.PLANKS, 0, 0, 0, 0] },
-  { name: 'Кирпичи (×4)', out: { id: BLOCK.BRICK, count: 4 }, pattern: [BLOCK.COBBLESTONE, BLOCK.COBBLESTONE, 0, BLOCK.COBBLESTONE, BLOCK.COBBLESTONE, 0, 0, 0, 0] },
-  { name: 'Стекло (×4)', out: { id: BLOCK.GLASS, count: 4 }, pattern: [BLOCK.SAND, BLOCK.SAND, 0, BLOCK.SAND, BLOCK.SAND, 0, 0, 0, 0] },
-  { name: 'Светящийся камень', out: { id: BLOCK.GLOWSTONE, count: 2 }, pattern: [BLOCK.GLASS, BLOCK.COAL_ORE, 0, BLOCK.COAL_ORE, BLOCK.GLASS, 0, 0, 0, 0] },
-  { name: 'Дёрн (×2)', out: { id: BLOCK.GRASS, count: 2 }, pattern: [BLOCK.LEAVES, BLOCK.DIRT] }
+  { name: 'Дубовые доски (×4)', out: { id: BLOCK.PLANKS, count: 4 }, w: 1, h: 1, shape: [BLOCK.WOOD] },
+  { name: 'Верстак', out: { id: BLOCK.CRAFTING_TABLE, count: 1 }, w: 2, h: 2, shape: [BLOCK.PLANKS, BLOCK.PLANKS, BLOCK.PLANKS, BLOCK.PLANKS] },
+  { name: 'Кирпичи (×4)', out: { id: BLOCK.BRICK, count: 4 }, w: 2, h: 2, shape: [BLOCK.COBBLESTONE, BLOCK.COBBLESTONE, BLOCK.COBBLESTONE, BLOCK.COBBLESTONE] },
+  { name: 'Стекло (×4)', out: { id: BLOCK.GLASS, count: 4 }, w: 2, h: 2, shape: [BLOCK.SAND, BLOCK.SAND, BLOCK.SAND, BLOCK.SAND] },
+  { name: 'Светящийся камень', out: { id: BLOCK.GLOWSTONE, count: 2 }, w: 2, h: 2, shape: [BLOCK.GLASS, BLOCK.COAL_ORE, BLOCK.COAL_ORE, BLOCK.GLASS] },
+  { name: 'Дёрн (×2)', out: { id: BLOCK.GRASS, count: 2 }, w: 2, h: 1, shape: [BLOCK.LEAVES, BLOCK.DIRT] }
 ];
+
+function matchesShapedRecipe(gridIds, recipe) {
+  for (let r0 = 0; r0 <= 3 - recipe.h; r0++) {
+    for (let c0 = 0; c0 <= 3 - recipe.w; c0++) {
+      let ok = true;
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const idx = r * 3 + c;
+          const inside = (r >= r0 && r < r0 + recipe.h && c >= c0 && c < c0 + recipe.w);
+          const expected = inside ? recipe.shape[(r - r0) * recipe.w + (c - c0)] : 0;
+          if (gridIds[idx] !== expected) {
+            ok = false;
+            break;
+          }
+        }
+        if (!ok) break;
+      }
+      if (ok) return true;
+    }
+  }
+  return false;
+}
 
 class InventorySystem {
   constructor(atlasCanvas, onUpdate) {
@@ -1215,22 +1400,20 @@ class InventorySystem {
   }
 
   addItem(blockId, count = 1) {
-    if (blockId === BLOCK.AIR || blockId === BLOCK.BEDROCK) return;
-    for (let i = 0; i < 36; i++) {
+    if (!blockId || blockId === BLOCK.AIR || blockId === BLOCK.BEDROCK) return;
+    let remaining = count;
+    for (let i = 0; i < 36 && remaining > 0; i++) {
       if (this.slots[i] && this.slots[i].id === blockId && this.slots[i].count < 64) {
-        const space = 64 - this.slots[i].count;
-        const add = Math.min(space, count);
+        const add = Math.min(64 - this.slots[i].count, remaining);
         this.slots[i].count += add;
-        count -= add;
-        if (count <= 0) { this.onUpdate(); return; }
+        remaining -= add;
       }
     }
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 36 && remaining > 0; i++) {
       if (!this.slots[i]) {
-        const add = Math.min(64, count);
+        const add = Math.min(64, remaining);
         this.slots[i] = { id: blockId, count: add };
-        count -= add;
-        if (count <= 0) { this.onUpdate(); return; }
+        remaining -= add;
       }
     }
     this.onUpdate();
@@ -1248,24 +1431,12 @@ class InventorySystem {
   }
 
   evaluateCraft() {
-    const items = this.craftGrid.map(s => s ? s.id : 0);
-    const nonZero = items.filter(id => id !== 0);
-    if (nonZero.length === 0) return null;
-
-    if (nonZero.length === 1 && nonZero[0] === BLOCK.WOOD) {
-      return { id: BLOCK.PLANKS, count: 4 };
-    }
-    if (nonZero.length === 2 && nonZero.includes(BLOCK.LEAVES) && nonZero.includes(BLOCK.DIRT)) {
-      return { id: BLOCK.GRASS, count: 2 };
-    }
+    const gridIds = this.craftGrid.map(s => (s && s.count > 0) ? s.id : 0);
+    if (gridIds.every(id => id === 0)) return null;
 
     for (const r of RECIPES) {
-      if (r.pattern.length === 9) {
-        let match = true;
-        for (let i = 0; i < 9; i++) {
-          if (items[i] !== r.pattern[i]) { match = false; break; }
-        }
-        if (match) return { ...r.out };
+      if (matchesShapedRecipe(gridIds, r)) {
+        return { id: r.out.id, count: r.out.count };
       }
     }
     return null;
@@ -1284,7 +1455,7 @@ class InventorySystem {
     }
 
     if (!this.heldCursor) {
-      this.heldCursor = { ...res };
+      this.heldCursor = { id: res.id, count: res.count };
     } else {
       this.heldCursor.count += res.count;
     }
@@ -1298,17 +1469,28 @@ class InventorySystem {
         this.craftGrid[i] = null;
       }
     }
-    for (let i = 0; i < recipe.pattern.length; i++) {
-      const reqId = recipe.pattern[i];
-      if (!reqId) continue;
-      if (this.creativeMode) {
-        this.craftGrid[i] = { id: reqId, count: 1 };
-      } else {
-        const slotIdx = this.slots.findIndex(s => s && s.id === reqId && s.count > 0);
-        if (slotIdx !== -1) {
+    for (let r = 0; r < recipe.h; r++) {
+      for (let c = 0; c < recipe.w; c++) {
+        const reqId = recipe.shape[r * recipe.w + c];
+        if (!reqId) continue;
+        const targetIdx = r * 3 + c;
+        if (this.creativeMode) {
+          this.craftGrid[targetIdx] = { id: reqId, count: 1 };
+        } else {
+          const slotIdx = this.slots.findIndex(s => s && s.id === reqId && s.count > 0);
+          if (slotIdx === -1) {
+            for (let k = 0; k < 9; k++) {
+              if (this.craftGrid[k]) {
+                this.addItem(this.craftGrid[k].id, this.craftGrid[k].count);
+                this.craftGrid[k] = null;
+              }
+            }
+            this.onUpdate();
+            return;
+          }
           this.slots[slotIdx].count--;
           if (this.slots[slotIdx].count <= 0) this.slots[slotIdx] = null;
-          this.craftGrid[i] = { id: reqId, count: 1 };
+          this.craftGrid[targetIdx] = { id: reqId, count: 1 };
         }
       }
     }
@@ -1573,14 +1755,19 @@ window.addEventListener('DOMContentLoaded', () => {
   const sound = new SoundEngine();
   const world = new VoxelWorld(scene, solidMaterial, transMaterial, 2026);
   const player = new Player(world, sound);
-  const inventory = new InventorySystem(atlasCanvas, renderInventoryUI);
+  const inventory = new InventorySystem(atlasCanvas, () => renderInventoryUI());
 
-  for (let dx = -2; dx <= 2; dx++) {
-    for (let dz = -2; dz <= 2; dz++) {
-      const ch = world.getOrCreateChunk(dx, dz);
-      world.buildChunkMesh(ch);
+  function buildInitialChunks() {
+    for (let dx = -2; dx <= 2; dx++) {
+      for (let dz = -2; dz <= 2; dz++) {
+        const ch = world.getOrCreateChunk(dx, dz);
+        world.buildChunkMesh(ch);
+      }
     }
+    world.updateAround(player.pos.x, player.pos.z);
   }
+
+  buildInitialChunks();
   player.spawnSafely();
 
   const keys = {};
@@ -1599,10 +1786,20 @@ window.addEventListener('DOMContentLoaded', () => {
   const hotbarEl = document.getElementById('hotbar');
   const heldNameEl = document.getElementById('held-item-name');
   const cursorEl = document.getElementById('cursor-item');
+  const breakWrap = document.getElementById('break-progress-wrap');
+  const breakBar = document.getElementById('break-progress-bar');
+
+  function clearKeys() {
+    for (const k in keys) keys[k] = false;
+    isMining = false;
+    isDraggingLook = false;
+    mineProgress = 0;
+    breakWrap.style.display = 'none';
+  }
 
   function renderSlotContent(el, item) {
     el.innerHTML = '';
-    if (!item) return;
+    if (!item || item.count <= 0) return;
     const img = document.createElement('img');
     img.src = getItemIconDataURL(item.id, atlasCanvas);
     img.style.width = '32px';
@@ -1627,7 +1824,7 @@ window.addEventListener('DOMContentLoaded', () => {
         inventory.heldCursor = { id: current.id, count: half };
         current.count -= half;
       } else {
-        inventory.heldCursor = current;
+        inventory.heldCursor = { id: current.id, count: current.count };
         slotArray[index] = null;
       }
     } else if (cursor && !current) {
@@ -1636,20 +1833,21 @@ window.addEventListener('DOMContentLoaded', () => {
         cursor.count--;
         if (cursor.count <= 0) inventory.heldCursor = null;
       } else {
-        slotArray[index] = cursor;
+        slotArray[index] = { id: cursor.id, count: cursor.count };
         inventory.heldCursor = null;
       }
     } else if (cursor && current) {
       if (cursor.id === current.id) {
         const add = isRightClick ? 1 : Math.min(64 - current.count, cursor.count);
-        if (current.count + add <= 64) {
+        if (add > 0) {
           current.count += add;
           cursor.count -= add;
           if (cursor.count <= 0) inventory.heldCursor = null;
         }
       } else {
-        slotArray[index] = cursor;
-        inventory.heldCursor = current;
+        const temp = { id: current.id, count: current.count };
+        slotArray[index] = { id: cursor.id, count: cursor.count };
+        inventory.heldCursor = temp;
       }
     }
     renderInventoryUI();
@@ -1670,7 +1868,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const active = inventory.getActiveItem();
-    heldNameEl.textContent = active ? BLOCK_DATA[active.id].name : '';
+    heldNameEl.textContent = (active && BLOCK_DATA[active.id]) ? BLOCK_DATA[active.id].name : '';
 
     const craftEl = document.getElementById('craft-grid');
     craftEl.innerHTML = '';
@@ -1687,6 +1885,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const resItem = inventory.evaluateCraft();
     renderSlotContent(resEl, resItem);
     resEl.onmousedown = (e) => { e.preventDefault(); inventory.takeCraftResult(); };
+    resEl.oncontextmenu = (e) => e.preventDefault();
 
     const bpEl = document.getElementById('backpack-grid');
     bpEl.innerHTML = '';
@@ -1732,6 +1931,7 @@ window.addEventListener('DOMContentLoaded', () => {
           inventory.heldCursor = { id: bid, count: 64 };
           renderInventoryUI();
         };
+        cell.oncontextmenu = (e) => e.preventDefault();
         crGrid.appendChild(cell);
       }
     } else {
@@ -1739,7 +1939,7 @@ window.addEventListener('DOMContentLoaded', () => {
       crGrid.style.display = 'none';
     }
 
-    if (inventory.heldCursor) {
+    if (inventory.heldCursor && inventory.heldCursor.count > 0) {
       cursorEl.style.display = 'block';
       cursorEl.innerHTML = '';
       const img = document.createElement('img');
@@ -1748,10 +1948,13 @@ window.addEventListener('DOMContentLoaded', () => {
       img.style.height = '34px';
       img.style.imageRendering = 'pixelated';
       cursorEl.appendChild(img);
-      const sp = document.createElement('span');
-      sp.textContent = inventory.heldCursor.count;
-      cursorEl.appendChild(sp);
+      if (inventory.heldCursor.count > 1) {
+        const sp = document.createElement('span');
+        sp.textContent = inventory.heldCursor.count;
+        cursorEl.appendChild(sp);
+      }
     } else {
+      inventory.heldCursor = null;
       cursorEl.style.display = 'none';
     }
 
@@ -1776,36 +1979,61 @@ window.addEventListener('DOMContentLoaded', () => {
   const overlayMenu = document.getElementById('overlay-menu');
   const invModal = document.getElementById('inventory-modal');
 
+  function returnCraftGridToInventory() {
+    for (let i = 0; i < 9; i++) {
+      if (inventory.craftGrid[i]) {
+        inventory.addItem(inventory.craftGrid[i].id, inventory.craftGrid[i].count);
+        inventory.craftGrid[i] = null;
+      }
+    }
+  }
+
   function startGame() {
     sound.init();
     if (document.activeElement) document.activeElement.blur();
     overlayMenu.style.display = 'none';
+    invOpen = false;
+    invModal.style.display = 'none';
     isGameActive = true;
     try {
-      canvas.requestPointerLock();
+      if (canvas.requestPointerLock) canvas.requestPointerLock();
     } catch (err) {}
   }
 
   function toggleInventory(forceState = null, title = 'Инвентарь и Верстак (3×3)') {
-    invOpen = forceState !== null ? forceState : !invOpen;
+    if (overlayMenu.style.display !== 'none') return;
+    const nextState = forceState !== null ? forceState : !invOpen;
+    if (nextState === invOpen) return;
+    invOpen = nextState;
+    clearKeys();
     document.getElementById('inv-title').textContent = title;
     invModal.style.display = invOpen ? 'flex' : 'none';
     if (invOpen) {
-      isMining = false;
-      if (document.pointerLockElement) document.exitPointerLock();
+      if (document.pointerLockElement && document.exitPointerLock) {
+        try { document.exitPointerLock(); } catch (err) {}
+      }
       renderInventoryUI();
     } else {
       if (inventory.heldCursor) {
         inventory.addItem(inventory.heldCursor.id, inventory.heldCursor.count);
         inventory.heldCursor = null;
       }
-      if (overlayMenu.style.display === 'none') {
-        startGame();
-      }
+      returnCraftGridToInventory();
+      renderInventoryUI();
+      isGameActive = true;
+      try {
+        if (canvas.requestPointerLock) canvas.requestPointerLock();
+      } catch (err) {}
     }
   }
 
   document.getElementById('btn-play').onclick = startGame;
+
+  document.getElementById('btn-toggle-sidebar').onclick = () => {
+    const sb = document.getElementById('games-sidebar');
+    sb.classList.toggle('collapsed');
+    document.getElementById('btn-toggle-sidebar').textContent = sb.classList.contains('collapsed') ? '+' : '—';
+  };
 
   document.getElementById('btn-gamemode').onclick = () => {
     inventory.creativeMode = !inventory.creativeMode;
@@ -1815,14 +2043,9 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('btn-new-world').onclick = () => {
     sound.init();
-    const newSeed = Math.floor(Math.random() * 999999);
+    const newSeed = Math.floor(Math.random() * 999999) + 1;
     world.reset(newSeed);
-    for (let dx = -2; dx <= 2; dx++) {
-      for (let dz = -2; dz <= 2; dz++) {
-        const ch = world.getOrCreateChunk(dx, dz);
-        world.buildChunkMesh(ch);
-      }
-    }
+    buildInitialChunks();
     player.spawnSafely();
     startGame();
   };
@@ -1832,7 +2055,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('pointerlockchange', () => {
     isLocked = (document.pointerLockElement === canvas);
     if (!isLocked && !invOpen && isGameActive) {
-      isMining = false;
+      clearKeys();
       isGameActive = false;
       overlayMenu.style.display = 'flex';
     }
@@ -1846,8 +2069,8 @@ window.addEventListener('DOMContentLoaded', () => {
     }
     if (isLocked || (isGameActive && isDraggingLook)) {
       const sens = 0.0025;
-      player.yaw -= e.movementX * sens;
-      player.pitch -= e.movementY * sens;
+      player.yaw -= (e.movementX || 0) * sens;
+      player.pitch -= (e.movementY || 0) * sens;
       player.pitch = Math.max(-Math.PI / 2 + 0.01, Math.min(Math.PI / 2 - 0.01, player.pitch));
     }
   });
@@ -1864,7 +2087,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const active = inventory.getActiveItem();
-    if (!active) return;
+    if (!active || active.count <= 0) return;
 
     const px = hit.x + hit.normal[0];
     const py = hit.y + hit.normal[1];
@@ -1884,10 +2107,12 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   canvas.addEventListener('mousedown', (e) => {
-    if (!isGameActive || invOpen) return;
+    if (!isGameActive || invOpen || overlayMenu.style.display !== 'none') return;
     sound.init();
     if (!isLocked) {
-      try { canvas.requestPointerLock(); } catch (err) {}
+      try {
+        if (canvas.requestPointerLock) canvas.requestPointerLock();
+      } catch (err) {}
     }
     if (e.button === 0) {
       isMining = true;
@@ -1902,14 +2127,14 @@ window.addEventListener('DOMContentLoaded', () => {
       isMining = false;
       isDraggingLook = false;
       mineProgress = 0;
-      document.getElementById('break-progress-wrap').style.display = 'none';
+      breakWrap.style.display = 'none';
     }
   });
 
   window.addEventListener('contextmenu', (e) => e.preventDefault());
 
   window.addEventListener('wheel', (e) => {
-    if (!isGameActive || invOpen) return;
+    if (!isGameActive || invOpen || overlayMenu.style.display !== 'none') return;
     if (e.deltaY > 0) {
       inventory.selectedHotbar = (inventory.selectedHotbar + 1) % 9;
     } else if (e.deltaY < 0) {
@@ -1918,39 +2143,37 @@ window.addEventListener('DOMContentLoaded', () => {
     renderInventoryUI();
   });
 
-  function normalizeKey(e) {
+  function setMoveKey(e, isDown) {
+    const code = e.code || '';
     const k = (e.key || '').toLowerCase();
-    if (e.code === 'KeyW' || e.code === 'ArrowUp' || k === 'w' || k === 'ц') return 'KeyW';
-    if (e.code === 'KeyS' || e.code === 'ArrowDown' || k === 's' || k === 'ы') return 'KeyS';
-    if (e.code === 'KeyA' || e.code === 'ArrowLeft' || k === 'a' || k === 'ф') return 'KeyA';
-    if (e.code === 'KeyD' || e.code === 'ArrowRight' || k === 'd' || k === 'в') return 'KeyD';
-    if (e.code === 'Space' || k === ' ') return 'Space';
-    if (e.code === 'KeyE' || k === 'e' || k === 'у') return 'KeyE';
-    if (e.code === 'KeyG' || k === 'g' || k === 'п') return 'KeyG';
-    if (e.code === 'KeyT' || k === 't' || k === 'е') return 'KeyT';
-    return e.code;
+    if (code === 'KeyW' || code === 'ArrowUp' || k === 'w' || k === 'ц') keys['KeyW'] = isDown;
+    if (code === 'KeyS' || code === 'ArrowDown' || k === 's' || k === 'ы' || k === 'і') keys['KeyS'] = isDown;
+    if (code === 'KeyA' || code === 'ArrowLeft' || k === 'a' || k === 'ф') keys['KeyA'] = isDown;
+    if (code === 'KeyD' || code === 'ArrowRight' || k === 'd' || k === 'в') keys['KeyD'] = isDown;
+    if (code === 'Space' || k === ' ') keys['Space'] = isDown;
+    if (code === 'ShiftLeft' || code === 'ShiftRight') keys['ShiftLeft'] = isDown;
+    if (code === 'KeyC' || k === 'c' || k === 'с') keys['KeyC'] = isDown;
   }
 
   window.addEventListener('keydown', (e) => {
-    const code = normalizeKey(e);
-    keys[code] = true;
-    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys['ShiftLeft'] = true;
+    setMoveKey(e, true);
 
-    if (code === 'KeyE') {
+    if (e.code === 'KeyE' || (e.key || '').toLowerCase() === 'e' || (e.key || '').toLowerCase() === 'у') {
       if (overlayMenu.style.display === 'none') {
+        e.preventDefault();
         toggleInventory();
       }
       return;
     }
 
-    if (invOpen || !isGameActive) return;
+    if (invOpen || !isGameActive || overlayMenu.style.display !== 'none') return;
 
     if (e.code >= 'Digit1' && e.code <= 'Digit9') {
-      inventory.selectedHotbar = parseInt(e.code.replace('Digit', '')) - 1;
+      inventory.selectedHotbar = parseInt(e.code.replace('Digit', ''), 10) - 1;
       renderInventoryUI();
     }
 
-    if (code === 'Space' && inventory.creativeMode) {
+    if (e.code === 'Space' && inventory.creativeMode) {
       const now = performance.now();
       if (now - lastSpacePress < 280) {
         player.flying = !player.flying;
@@ -1958,12 +2181,12 @@ window.addEventListener('DOMContentLoaded', () => {
       lastSpacePress = now;
     }
 
-    if (code === 'KeyG') {
+    if (e.code === 'KeyG' || (e.key || '').toLowerCase() === 'g' || (e.key || '').toLowerCase() === 'п') {
       inventory.creativeMode = !inventory.creativeMode;
       renderInventoryUI();
     }
 
-    if (code === 'KeyT') {
+    if (e.code === 'KeyT' || (e.key || '').toLowerCase() === 't' || (e.key || '').toLowerCase() === 'е') {
       worldTime = (worldTime + 0.125) % 1.0;
     }
 
@@ -1975,13 +2198,11 @@ window.addEventListener('DOMContentLoaded', () => {
   });
 
   window.addEventListener('keyup', (e) => {
-    const code = normalizeKey(e);
-    keys[code] = false;
-    if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys['ShiftLeft'] = false;
+    setMoveKey(e, false);
   });
 
   window.addEventListener('blur', () => {
-    for (const k in keys) keys[k] = false;
+    clearKeys();
   });
 
   window.addEventListener('resize', () => {
@@ -1996,16 +2217,18 @@ window.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('touchend', (e) => { e.preventDefault(); keys[code] = false; });
   });
   document.getElementById('t-break').addEventListener('touchstart', (e) => { e.preventDefault(); isMining = true; });
-  document.getElementById('t-break').addEventListener('touchend', (e) => { e.preventDefault(); isMining = false; mineProgress = 0; });
+  document.getElementById('t-break').addEventListener('touchend', (e) => { e.preventDefault(); isMining = false; mineProgress = 0; breakWrap.style.display = 'none'; });
   document.getElementById('t-place').addEventListener('touchstart', (e) => { e.preventDefault(); placeBlockAction(); });
   document.getElementById('t-inv').addEventListener('touchstart', (e) => { e.preventDefault(); toggleInventory(); });
 
   let lastTouchX = 0, lastTouchY = 0;
   canvas.addEventListener('touchstart', (e) => {
+    if (!e.touches.length) return;
     lastTouchX = e.touches[0].clientX;
     lastTouchY = e.touches[0].clientY;
   });
   canvas.addEventListener('touchmove', (e) => {
+    if (!e.touches.length) return;
     const dx = e.touches[0].clientX - lastTouchX;
     const dy = e.touches[0].clientY - lastTouchY;
     lastTouchX = e.touches[0].clientX;
@@ -2095,16 +2318,14 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const dir = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
     const hit = raycastVoxel(world, camera.position, dir);
-    const breakWrap = document.getElementById('break-progress-wrap');
-    const breakBar = document.getElementById('break-progress-bar');
 
-    if (hit) {
+    if (hit && overlayMenu.style.display === 'none' && !invOpen) {
       highlightBox.visible = true;
       highlightBox.position.set(hit.x + 0.5, hit.y + 0.5, hit.z + 0.5);
       document.getElementById('dbg-target').textContent = `${BLOCK_DATA[hit.block].name} (${hit.x}, ${hit.y}, ${hit.z})`;
 
       const key = `${hit.x},${hit.y},${hit.z}`;
-      if (isMining && !invOpen) {
+      if (isMining && isGameActive) {
         if (key !== mineTargetKey) {
           mineTargetKey = key;
           mineProgress = 0;
